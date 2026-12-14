@@ -1,0 +1,17 @@
+# NFIT Campus Help Desk - Python 3.10+
+# Install with:  pip install -r requirements.txt
+
+# Gemini API client (Gemini is called through its OpenAI-compatible endpoint)
+openai==3.69.0
+# Loads GEMINI_API_KEY from .env
+python-dotenv==1.2.4
+# Structured output schemas for the answer object
+pydantic==2.14.4
+
+# PDF text extraction (page text, layout) and table extraction
+pymupdf==2.2
+pdfplumber==0.11.11
+
+# Retrieval: keyword search (BM25) and vector maths for embeddings
+rank-bm25==0.2.2
+numpy==2.5.5
