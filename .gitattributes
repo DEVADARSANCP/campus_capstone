@@ -1,0 +1,7 @@
+# Normalise line endings: store text files with LF in the repository.
+* text=auto eol=lf
+
+# Binary files, never modified
+*.pdf binary
+*.png binary
+*.zip binary

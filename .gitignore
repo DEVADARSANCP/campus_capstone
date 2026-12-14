@@ -1,0 +1,27 @@
+# --- Secrets: the real API key lives only in .env ---
+.env
+
+# --- Data pack: unzipped locally into data/, never committed (capstone rule) ---
+data/
+
+# --- Python virtual environment ---
+.venv/
+venv/
+
+# --- Python build / cache files ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Generated index / cache (rebuilt from data/ on demand) ---
+.cache/
+
+# --- Editor and OS files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Local run outputs ---
+results.json
