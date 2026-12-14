@@ -1,1 +1,80 @@
-# campus_capstone
+# NFIT Campus Help Desk
+
+A terminal-based help desk for students of the Northfield Institute of Technology (NFIT).
+It answers questions about the academic regulations, fees, refunds and examination rules
+**only from the official documents**, cites the document and page behind every answer, and
+says "I don't know" when the documents do not cover the question.
+
+> NFIT is a fictional institute created for the GenAI Nexus Module 2 capstone.
+
+> **Status:** work in progress.
+
+## How it works
+
+Every question goes through one function, `ask(question)` in `helpdesk/pipeline.py`, which returns:
+
+```json
+{"answer": "the reply, in plain words",
+ "sources": [{"doc": "nfit_fee_and_refund_policy_2026-27.pdf", "page": 1}],
+ "dont_know": false}
+```
+
+| Stage | What it does |
+|---|---|
+| Documents in | Extracts clean text from each PDF with its document name, page and date; chunks by clause and keeps tables whole |
+| Search | Hybrid retrieval: Gemini embeddings + BM25 keyword search (handles bare clause numbers such as "9.3"), fused with Reciprocal Rank Fusion |
+| Answers | Gemini writes a grounded answer with sources, applies the newer circular when documents disagree, and declines when it cannot know |
+| Measuring | Own test set and evaluation script (`eval/`) |
+
+## Setup
+
+Requires Python 3.10 or newer and a free Gemini API key.
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Create your `.env` from the template and add your key:
+
+```bash
+cp .env.example .env      # then edit .env: GEMINI_API_KEY=your_key
+```
+
+Unzip the data pack into `data/` (it is git-ignored and never committed):
+
+```
+data/
+├── README.md
+├── score.py
+├── documents/   (4 PDFs)
+└── questions/sample_questions.json
+```
+
+## Usage
+
+```bash
+python ask.py "How much tuition fee do I get back if I withdraw in week 3?"
+python run_questions.py data/questions/sample_questions.json results.json
+python data/score.py data/questions/sample_questions.json results.json
+```
+
+## Project structure
+
+```
+helpdesk/            source code (ask() lives in pipeline.py)
+  config.py          paths, model names, retrieval settings
+  llm.py             Gemini client with rate-limit retry
+ask.py               ask one question from the terminal
+run_questions.py     answer a questions file and write a results file
+eval/                test set, evaluation script and experiment log
+```
+
+## Scores
+
+_To be filled in once the pipeline and evaluation are complete._
