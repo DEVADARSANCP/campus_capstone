@@ -183,6 +183,26 @@
   "why": "Combines the session timing with the 30-minute entry rule."
  },
  {
+  "id": "T24",
+  "question": "Will I be allowed to write the end-semester exam of a course if my attendance in it is 78%?",
+  "kind": "document",
+  "answer": "No. You need at least 80% attendance in each course (circular AC-07/2026). With 70% to below 80% you may apply for condonation on medical grounds.",
+  "must_include": [["80%", "80 %", "80 percent", "80 per cent"]],
+  "sources": [{"doc": "circular_AC-07-2026_attendance.pdf", "page": 1}],
+  "hard_case": "rule-decided, not a prediction",
+  "why": "Sounds like a prediction ('Will I...') but the rules decide it from the stated attendance: must be answered, not declined."
+ },
+ {
+  "id": "T25",
+  "question": "Will I get a First Class degree if my final CGPA is 7.1?",
+  "kind": "document",
+  "answer": "Yes. A CGPA of 6.50 or more is a First Class (clause 11.2); First Class with Distinction would need 8.50 or more.",
+  "must_include": [["first class"]],
+  "sources": [{"doc": "nfit_academic_regulations_r2024.pdf", "page": 3}],
+  "hard_case": "rule-decided, not a prediction",
+  "why": "A 'Will I...' question that clause 11.2 decides from the stated CGPA: must be answered, not declined."
+ },
+ {
   "id": "T19",
   "question": "Will my marks go up if I apply for re-evaluation?",
   "kind": "decline",
