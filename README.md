@@ -58,11 +58,23 @@ data/
 
 ## Usage
 
+Ask one question:
+
 ```bash
 python ask.py "How much tuition fee do I get back if I withdraw in week 3?"
+python ask.py                        # interactive mode; type 'exit' to quit
+python ask.py --json "question"      # raw {answer, sources, dont_know} object
+python ask.py --debug "question"     # also show retrieved chunks and the model's working
+```
+
+Answer a whole questions file and score it with the data pack's scorer:
+
+```bash
 python run_questions.py data/questions/sample_questions.json results.json
 python data/score.py data/questions/sample_questions.json results.json
 ```
+
+The first run embeds the documents once (a few seconds) and caches the vectors in `.cache/`.
 
 Inspect the pipeline stages and run the tests:
 
