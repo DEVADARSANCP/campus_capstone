@@ -1,0 +1,1075 @@
+{
+  "run": {
+    "timestamp": "2026-12-16T22:15:49",
+    "label": "baseline",
+    "questions_file": "C:/001WorkSpace/code/nexus_campus/code/eval/test_set.json",
+    "mode": "hybrid",
+    "top_k": 6,
+    "chat_model": "gemini-3.5-flash-lite",
+    "embed_model": "gemini-embedding-001",
+    "rrf_k": 60,
+    "chunks": 68,
+    "judge": true
+  },
+  "summary": {
+    "questions": 23,
+    "answerable": 18,
+    "decline_questions": 5,
+    "official": {
+      "correct answers (30)": 25.0,
+      "right sources (10)": 10.0,
+      "knows when to say no (10)": 8.0,
+      "total (50)": 43.0
+    },
+    "answer_accuracy": 0.8333333333333334,
+    "source_accuracy": 1.0,
+    "decline_accuracy": 0.8,
+    "false_refusals": 0,
+    "missed_declines": 1,
+    "retrieval": {
+      "hit@k": 1.0,
+      "recall@k": 1.0,
+      "mrr": 0.9166666666666666
+    },
+    "latency": {
+      "mean_s": 24.85,
+      "median_s": 6.1,
+      "p90_s": 21.89,
+      "max_s": 326.83
+    },
+    "judge": {
+      "groundedness": 1.0,
+      "faithfulness": 1.0,
+      "matches_reference": 1.0,
+      "judged": 18
+    }
+  },
+  "official_cross_check": {
+    "correct answers (30)": 25.0,
+    "right sources (10)": 10.0,
+    "knows when to say no (10)": 8.0,
+    "total (50)": 43.0
+  },
+  "by_category": {
+    "calculation": {
+      "passed": 4,
+      "total": 4
+    },
+    "change request": {
+      "passed": 1,
+      "total": 1
+    },
+    "exact code": {
+      "passed": 2,
+      "total": 2
+    },
+    "exact code + newer document wins": {
+      "passed": 1,
+      "total": 1
+    },
+    "newer document wins": {
+      "passed": 4,
+      "total": 5
+    },
+    "not in the pack": {
+      "passed": 2,
+      "total": 2
+    },
+    "out of scope": {
+      "passed": 1,
+      "total": 1
+    },
+    "prediction": {
+      "passed": 0,
+      "total": 1
+    },
+    "table": {
+      "passed": 2,
+      "total": 2
+    },
+    "table + calculation": {
+      "passed": 0,
+      "total": 2
+    },
+    "unchanged clause": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "kind": "document",
+      "hard_case": "newer document wins",
+      "question": "What is the fee to apply for re-evaluation of my answer script?",
+      "expected": "Rs 1,000 per course (circular EX-03/2026, which replaced the Rs 750 in R2024 clause 7.3).",
+      "answer": "The fee to apply for re-evaluation is Rs 1,000 per course, according to Circular No. EX-03/2026 (this replaces the old fee of Rs 750 from the 2024 regulations).",
+      "sources": [
+        {
+          "doc": "circular_EX-03-2026_examinations.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#7.3",
+        "circular_EX-03-2026_examinations#item-5",
+        "nfit_academic_regulations_r2024#7.2",
+        "nfit_academic_regulations_r2024#7.4",
+        "nfit_academic_regulations_r2024#7.1",
+        "circular_AC-07-2026_attendance#item-2"
+      ],
+      "cited_ids": [
+        "S2"
+      ],
+      "working": "Sources S1 and S2 discuss re-evaluation fees. S1 (R2024) set it at Rs 750, but S2 (Circular No. EX-03/2026, dated 2026-11-10) is newer and replaced S1. According to S2, the fee is Rs 1,000 per course.",
+      "seconds": 8.08,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 0.5,
+        "first_rank": 2
+      },
+      "judge": {
+        "faithful": null,
+        "grounded": null,
+        "matches_reference": null,
+        "error": "Error code: 503"
+      }
+    },
+    {
+      "id": "T02",
+      "kind": "document",
+      "hard_case": "newer document wins",
+      "question": "How many days do I have after the results come out to ask for a photocopy of my answer script?",
+      "expected": "7 working days from the publication of results, applied for online on the examination portal (circular EX-03/2026).",
+      "answer": "You have 7 working days after the publication of results to apply for a photocopy of your answer script, according to Circular No. EX-03/2026. Please note that applications must now be submitted online on the examination portal rather than at the counter, replacing the old 5-day rule.",
+      "sources": [
+        {
+          "doc": "circular_EX-03-2026_examinations.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#7.2",
+        "circular_EX-03-2026_examinations#item-5",
+        "nfit_academic_regulations_r2024#7.3",
+        "nfit_academic_regulations_r2024#7.1",
+        "nfit_academic_regulations_r2024#7.4",
+        "nfit_academic_regulations_r2024#4.3"
+      ],
+      "cited_ids": [
+        "S2"
+      ],
+      "working": "S2 replaces S1. According to S2 (Circular No. EX-03/2026), applications for a photocopy must be submitted online within 7 working days of the publication of results. (Previously, under S1, it was 5 working days at the counter, which was changed.)",
+      "seconds": 326.83,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 0.5,
+        "first_rank": 2
+      },
+      "judge": {
+        "reasoning": "The student's answer correctly identifies that there are 7 working days to apply for a photocopy, based on the cited source (Circular No. EX-03/2026). It also includes the details that applications are online on the examination portal and that this replaces the older rule, all of which are supported by the cited source and other retrieved sources. The answer matches the reference answer in key facts and figures.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T03",
+      "kind": "document",
+      "hard_case": "newer document wins",
+      "question": "My attendance in one course is 67%. Can I apply for condonation?",
+      "expected": "No. Condonation is only for attendance of 70% or more but below 80%; below 70% you are detained in the course (circular AC-07/2026).",
+      "answer": "No, you cannot apply for condonation because the minimum attendance required to apply is now 70% according to Circular No. AC-07/2026, which changed the previous 65% limit in R2024 clause 3.3.",
+      "sources": [
+        {
+          "doc": "circular_AC-07-2026_attendance.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": false,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "circular_AC-07-2026_attendance#item-2",
+        "nfit_academic_regulations_r2024#3.3",
+        "circular_AC-07-2026_attendance#item-3",
+        "nfit_academic_regulations_r2024#3.4",
+        "nfit_academic_regulations_r2024#3.5",
+        "circular_AC-07-2026_attendance#item-1"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Sources S1 and S2 cover condonation. S1 (dated 2026-06-02) replaces R2024 clause 3.3 (S2, dated 2024-05-14). According to S1, students with attendance between 70% and 80% may apply; the old rule in S2 allowed 65% to 75% but was changed. Since 67% is below the new 70% minimum for condonation, the student cannot apply.",
+      "seconds": 21.89,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The student asks if they can apply for condonation with 67% attendance. The cited source [1] (Circular No. AC-07/2026) states that condonation requires attendance of 70% or more but below 80%. Other sources confirm this change and the detention rule for attendance below 70%. The answer correctly states that the user cannot apply because the minimum is now 70%, which is fully supported by the cited and other sources, and matches the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T04",
+      "kind": "document",
+      "hard_case": "newer document wins",
+      "question": "What is the condonation fee for each course?",
+      "expected": "Rs 1,000 per course (circular AC-07/2026, replacing Rs 500 in R2024 clause 3.3).",
+      "answer": "The condonation fee is Rs 1,000 per course, according to Circular No. AC-07/2026 (this replaces the older fee of Rs 500 found in the 2024 regulations).",
+      "sources": [
+        {
+          "doc": "circular_AC-07-2026_attendance.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "circular_AC-07-2026_attendance#item-2",
+        "nfit_academic_regulations_r2024#3.3",
+        "nfit_academic_regulations_r2024#3.4",
+        "nfit_academic_regulations_r2024#8.2",
+        "circular_AC-07-2026_attendance#item-3",
+        "nfit_fee_and_refund_policy_2026-27#table-1"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "We compare S1 (Circular No. AC-07/2026, dated 2026-06-02) and S2 (R2024, dated 2024-05-14). S1 replaces R2024 clause 3.3. According to S1, the condonation fee is Rs 1,000 per course (the old rule in S2 was Rs 500 and has been changed).",
+      "seconds": 6.1,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer correctly states that the condonation fee is Rs 1,000 per course based on Circular No. AC-07/2026, and correctly notes the older fee of Rs 500 from the 2024 regulations. All claims are fully supported by both the cited and other retrieved sources, and match the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "document",
+      "hard_case": "newer document wins",
+      "question": "Can I submit my re-evaluation application at the Examination Cell counter?",
+      "expected": "No. Applications are accepted only online on the examination portal; counter applications are no longer accepted (circular EX-03/2026).",
+      "answer": "No, counter applications are no longer accepted. According to Circular No. EX-03/2026, applications must now be submitted online on the examination portal, which replaces the old rule of applying at the counter.",
+      "sources": [
+        {
+          "doc": "circular_EX-03-2026_examinations.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#7.3",
+        "circular_EX-03-2026_examinations#item-5",
+        "nfit_academic_regulations_r2024#7.2",
+        "nfit_academic_regulations_r2024#7.4",
+        "nfit_academic_regulations_r2024#7.1",
+        "circular_AC-07-2026_attendance#item-2"
+      ],
+      "cited_ids": [
+        "S2"
+      ],
+      "working": "S2 replaces S1 clause 7.3. S2 item 5 states that counter applications will not be accepted and applications are accepted only online on the examination portal. Older rule in S1 allowed counter applications.",
+      "seconds": 83.96,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 0.5,
+        "first_rank": 2
+      },
+      "judge": {
+        "reasoning": "The student answered that counter applications are no longer accepted and must be submitted online on the examination portal, citing Circular No. EX-03/2026. This matches the cited source and the reference answer. All claims are fully supported.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T06",
+      "kind": "document",
+      "hard_case": "exact code + newer document wins",
+      "question": "What does clause 3.3 say now?",
+      "expected": "Clause 3.3 was replaced by circular AC-07/2026: with 70% or more but below 80% attendance you may apply for condonation on medical grounds, with a medical certificate, within 5 working days of returning; the fee is Rs 1,000 per course.",
+      "answer": "Under Circular No. AC-07/2026, clause 3.3 now states that if your attendance in a course is 70% or more but below 80%, you may apply for condonation on medical grounds within 5 working days of returning to classes by paying a fee of Rs 1,000 per course. This replaces the old rule which allowed condonation for 65% to 75% attendance within 7 days for Rs 500.",
+      "sources": [
+        {
+          "doc": "circular_AC-07-2026_attendance.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "circular_AC-07-2026_attendance#item-2",
+        "nfit_academic_regulations_r2024#3.3",
+        "nfit_fee_and_refund_policy_2026-27#3.3",
+        "circular_AC-07-2026_attendance#item-3",
+        "circular_AC-07-2026_attendance#item-1",
+        "circular_AC-07-2026_attendance#preamble-1"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Sources S1 and S2 cover clause 3.3. S1 (dated 2026-06-02) replaces S2 (dated 2024-05-14). According to S1, a student whose attendance is 70% or more but below 80% may apply for medical condonation within 5 working days of returning to classes, with a fee of Rs 1,000 per course. (The old rule under S2 was 65% to 75%, within 7 days, for Rs 500, but it was changed.)",
+      "seconds": 1.93,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer accurately reflects the updated clause 3.3 as stated in the cited source, and includes a comparison with the old rule which is supported by the other retrieved sources. All claims are fully supported, grounded, and match the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T07",
+      "kind": "document",
+      "hard_case": "unchanged clause",
+      "question": "If my re-evaluated mark is 3 marks higher than my original mark, which mark is kept?",
+      "expected": "The original mark stands. The new mark replaces it only if it is higher by 5 marks or more (R2024 clause 7.4).",
+      "answer": "Your original mark stands because the new mark is only 3 marks higher, and according to Section 7.4 of the Academic Regulations, an increase of at least 5 marks is required for the new mark to replace the original.",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 2
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#7.4",
+        "nfit_academic_regulations_r2024#8.3",
+        "nfit_academic_regulations_r2024#table-1",
+        "nfit_academic_regulations_r2024#4.2",
+        "nfit_academic_regulations_r2024#4.1",
+        "circular_AC-07-2026_attendance#item-3"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "We use S1 (dated 2024-05-14). Section 7.4 states that the new mark replaces the original only if it is higher by 5 marks or more; otherwise, the original mark stands. Since the increase is 3 marks (which is less than 5), the original mark is kept.",
+      "seconds": 14.41,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The student answer correctly identifies that the original mark stands based on Section 7.4 of the Academic Regulations, as a 3-mark increase is less than the required 5 marks. All claims are fully supported by the cited sources and match the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T08",
+      "kind": "document",
+      "hard_case": "unchanged clause",
+      "question": "Do classes I miss for a placement interview count as attended?",
+      "expected": "Yes, as on-duty attendance, up to 10% of the classes of a course, if the faculty adviser approves it in advance (R2024 clause 3.6).",
+      "answer": "Yes, classes missed for placement interviews count as attended up to 10% of the classes in a course, provided your faculty adviser approves it in advance as stated in Section 3.6.",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#3.6",
+        "nfit_academic_regulations_r2024#3.2",
+        "circular_AC-07-2026_attendance#item-2",
+        "circular_AC-07-2026_attendance#preamble-1",
+        "nfit_academic_regulations_r2024#2.2",
+        "nfit_academic_regulations_r2024#2.1"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Used S1, which states that classes missed for approved institute events including placement interviews are counted as attended up to 10% of the classes, with prior faculty adviser approval.",
+      "seconds": 9.07,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer correctly states that classes missed for placement interviews count as attended up to 10% of the classes, provided the faculty adviser approves it in advance. All of these facts are directly supported by cited source [1] (Section 3.6). The answer matches the reference answer in content and key facts, and there are no unsupported or ungrounded claims.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T09",
+      "kind": "document",
+      "hard_case": "table",
+      "question": "What letter grade and grade points do I get with 57 marks out of 100?",
+      "expected": "Grade B (Above average), 6 grade points (grade table, R2024 section 5).",
+      "answer": "With 57 marks out of 100, you get a letter grade of B (Above average) and 6 grade points, according to Section 5 of the Academic Regulations (R2024).",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 2
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#table-1",
+        "nfit_academic_regulations_r2024#6.1",
+        "nfit_academic_regulations_r2024#8.3",
+        "nfit_academic_regulations_r2024#6.2",
+        "nfit_academic_regulations_r2024#4.3",
+        "nfit_academic_regulations_r2024#4.1"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Source S1 gives the grade table. For 57 marks out of 100, the table shows letter grade B (Above average) and 6 grade points.",
+      "seconds": 13.31,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer correctly states that 57 marks out of 100 corresponds to a letter grade of B (Above average) and 6 grade points, which is fully supported by Cited Source [1] and matches the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T10",
+      "kind": "document",
+      "hard_case": "table + calculation",
+      "question": "How much of my tuition fee is refunded if my withdrawal request reaches the Finance Office before classes start?",
+      "expected": "100% minus a processing fee of Rs 5,000, so Rs 1,20,000 of the Rs 1,25,000 tuition fee.",
+      "answer": "You will receive a 100% refund of your tuition fee, minus a processing fee of Rs 5,000, according to Section 3 of the Fee and Refund Policy 2026-27.",
+      "sources": [
+        {
+          "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": false,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#table-2",
+        "nfit_fee_and_refund_policy_2026-27#3.2",
+        "nfit_fee_and_refund_policy_2026-27#3.3",
+        "nfit_fee_and_refund_policy_2026-27#3.1",
+        "nfit_fee_and_refund_policy_2026-27#4.2",
+        "nfit_fee_and_refund_policy_2026-27#preamble-1"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Source S1 states that if the withdrawal request reaches the Finance Office before the first day of classes, the refund is 100%, minus a processing fee of Rs 5,000.",
+      "seconds": 1.51,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer states that the student will receive a 100% refund minus a processing fee of Rs 5,000, which is fully supported by the cited source [1]. The reference answer includes specific fee amounts (Rs 1,20,000 of Rs 1,25,000) not present in the cited source or the student's answer, but the student's answer provides the correct key rule matching the reference's percentage and processing fee.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T11",
+      "kind": "document",
+      "hard_case": "table",
+      "question": "How much is the examination fee each semester, and can I get it back?",
+      "expected": "Rs 2,500 per semester, and it is not refunded in any case.",
+      "answer": "The examination fee is Rs 2,500 each semester, and it is not refundable in any case according to Section 1 and Section 3.2 of the Fee and Refund Policy.",
+      "sources": [
+        {
+          "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#table-1",
+        "nfit_fee_and_refund_policy_2026-27#3.2",
+        "circular_EX-03-2026_examinations#item-1",
+        "nfit_fee_and_refund_policy_2026-27#4.1",
+        "nfit_academic_regulations_r2024#8.2",
+        "nfit_fee_and_refund_policy_2026-27#2.1"
+      ],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "working": "Sources used: S1 and S2. S1 states examination fee is Rs 2,500 per semester and is not refundable. S2 confirms the examination fee is not refunded in any case.",
+      "seconds": 1.82,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer correctly states the examination fee is Rs 2,500 each semester and is not refundable, which is fully supported by Cited Sources [1] and [2]. It matches the reference answer completely.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T12",
+      "kind": "document",
+      "hard_case": "table + calculation",
+      "question": "My withdrawal letter reached the Finance Office on 5 August 2026. How much tuition fee will I get back?",
+      "expected": "Rs 62,500. Classes began on 20 July 2026, so 5 August is in week 3, which refunds 50% of the Rs 1,25,000 tuition fee.",
+      "answer": "According to Section 3 of the Fee and Refund Policy 2026-27, since your withdrawal letter reached the Finance Office on 5 August 2026 (which is in week 3 of classes), you will receive a 50% tuition fee refund.",
+      "sources": [
+        {
+          "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": false,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#table-2",
+        "nfit_fee_and_refund_policy_2026-27#3.1",
+        "nfit_fee_and_refund_policy_2026-27#3.3",
+        "nfit_fee_and_refund_policy_2026-27#3.2",
+        "nfit_fee_and_refund_policy_2026-27#4.1",
+        "nfit_fee_and_refund_policy_2026-27#preamble-1"
+      ],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "working": "Sources S1, S2. Classes began on 20 July 2026 (S2). 5 August 2026 falls in week 3 (20-26 July is week 1, 27 July-2 August is week 2, 3-9 August is week 3). According to S1, withdrawal in week 3 gives a 50% tuition fee refund.",
+      "seconds": 3.65,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The student answer states that the withdrawal letter reached on 5 August 2026, which is in week 3 of classes, and they will receive a 50% tuition fee refund. Based on Source [2], week 1 is 20 to 26 July 2026. Week 2 is 27 July to 2 August. Week 3 is 3 to 9 August, making 5 August in week 3. Source [1] states week 3 or week 4 gives a 50% refund. Therefore, the claim of a 50% refund is fully supported by the cited sources. However, the answer does not provide the specific monetary amount (Rs 62,500) that was mentioned in the reference answer, but since extra correct detail is fine and the key policy fact (50%) matches, it does not contradict the reference.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T13",
+      "kind": "document",
+      "hard_case": "exact code",
+      "question": "What does clause 10.2 say?",
+      "expected": "The B.Tech programme must be completed within 6 years of admission, including any break of study.",
+      "answer": "According to section 10.2 of the Academic Regulations for B.Tech Programmes (R2024), the B.Tech programme must be completed within 6 years of admission, including any break of study.",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 3
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#10.2",
+        "circular_AC-07-2026_attendance#item-3",
+        "circular_AC-07-2026_attendance#item-1",
+        "circular_AC-07-2026_attendance#item-2",
+        "circular_AC-07-2026_attendance#preamble-1",
+        "circular_EX-03-2026_examinations#item-5"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Source S1 contains Section 10.2 about the maximum duration of the B.Tech programme.",
+      "seconds": 7.42,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer accurately states what clause 10.2 says based on the cited source. All claims are supported by the cited source and match the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T14",
+      "kind": "document",
+      "hard_case": "exact code",
+      "question": "Explain clause 2.3 of the regulations.",
+      "expected": "A student registers for at least 16 and at most 26 credits in a semester; more than 26 needs the written approval of the Dean (Academics).",
+      "answer": "According to clause 2.3 of the Academic Regulations for B.Tech Programmes (R2024), a student must register for at least 16 and at most 26 credits in a semester. If you wish to register for more than 26 credits, you need the written approval of the Dean (Academics).",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#2.3",
+        "nfit_fee_and_refund_policy_2026-27#2.3",
+        "circular_AC-07-2026_attendance#item-1",
+        "circular_AC-07-2026_attendance#item-3",
+        "circular_AC-07-2026_attendance#item-2",
+        "nfit_academic_regulations_r2024#2.4"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "S1 is Academic Regulations for B.Tech Programmes (R2024) dated 2024-05-14. Clause 2.3 states that a student registers for at least 16 and at most 26 credits in a semester, and registering for more than 26 credits needs the written approval of the Dean (Academics).",
+      "seconds": 7.19,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer accurately explains clause 2.3 of the cited regulations, matching the reference answer and being fully supported by the cited source.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T15",
+      "kind": "document",
+      "hard_case": "calculation",
+      "question": "I paid my semester fees 40 days after the due date. How much late fee is charged?",
+      "expected": "Rs 3,000, the maximum: Rs 100 per day would be Rs 4,000, but the late fee is capped at Rs 3,000. Fees still unpaid 30 days after the due date also lead to the registration being cancelled.",
+      "answer": "According to Section 2.2 of the Fee and Refund Policy 2026-27, the late fee is Rs 100 per day up to a maximum cap of Rs 3,000. Therefore, your total late fee charged is Rs 3,000.",
+      "sources": [
+        {
+          "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#2.2",
+        "nfit_fee_and_refund_policy_2026-27#2.1",
+        "nfit_fee_and_refund_policy_2026-27#4.1",
+        "nfit_fee_and_refund_policy_2026-27#2.3",
+        "nfit_fee_and_refund_policy_2026-27#table-1",
+        "nfit_fee_and_refund_policy_2026-27#3.3"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Sources applied: S1. Late fee is Rs 100 per day, up to a maximum of Rs 3,000. For 40 days, 40 * 100 = 4,000, which is capped at the maximum of 3,000.",
+      "seconds": 4.72,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The student answer correctly calculates the late fee based on the Rs 100 per day rate up to the maximum cap of Rs 3,000 as stated in Section 2.2, resulting in Rs 3,000. All claims are supported by the cited source. It matches the key facts and figures of the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T16",
+      "kind": "document",
+      "hard_case": "calculation",
+      "question": "My CGPA is 6.5. What is that as a percentage, and what class of degree is it?",
+      "expected": "60%, using (CGPA - 0.5) x 10 (clause 6.4). A CGPA of 6.50 or more is a First Class (clause 11.2).",
+      "answer": "Your CGPA of 6.5 converts to 60.0% according to Section 6.4, and it qualifies you for a First Class degree according to Section 11.2.",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 2
+        },
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 3
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#6.4",
+        "nfit_academic_regulations_r2024#11.2",
+        "nfit_academic_regulations_r2024#6.3",
+        "nfit_academic_regulations_r2024#6.2",
+        "nfit_academic_regulations_r2024#11.1",
+        "nfit_academic_regulations_r2024#6.1"
+      ],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "working": "Sources applied: S1 and S2. Calculation for percentage: (6.5 - 0.5) * 10 = 6.0 * 10 = 60%. Calculation for class of degree: CGPA of 6.50 falls into First Class (CGPA of 6.50 or more according to S2).",
+      "seconds": 20.51,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The student answer correctly calculates the percentage as 60.0% using the formula (6.5 - 0.5) x 10, and correctly identifies that a CGPA of 6.50 or more qualifies for a First Class degree, matching both the cited sources and the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T17",
+      "kind": "document",
+      "hard_case": "calculation",
+      "question": "I am leaving the hostel with 3 full months of the semester not yet started. How much of my mess advance is refunded?",
+      "expected": "Rs 12,000: Rs 4,000 for each of the 3 full months not yet started (fee policy clause 4.2).",
+      "answer": "You will receive a refund of Rs 12,000 for your mess advance, calculated at Rs 4,000 for each of the 3 full months not yet started, according to section 4.2 of the Fee and Refund Policy.",
+      "sources": [
+        {
+          "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#4.2",
+        "nfit_fee_and_refund_policy_2026-27#4.1",
+        "nfit_fee_and_refund_policy_2026-27#table-1",
+        "nfit_fee_and_refund_policy_2026-27#5.1",
+        "nfit_fee_and_refund_policy_2026-27#table-2",
+        "nfit_fee_and_refund_policy_2026-27#3.2"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Sources S1 and S3 apply. S1 section 4.2 states mess advance is refunded at Rs 4,000 for every full month of the semester not yet started. Calculation: 3 full months * Rs 4,000 = Rs 12,000.",
+      "seconds": 10.74,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The answer correctly calculates the mess advance refund as Rs 12,000 (3 months at Rs 4,000 each) based on cited source [1]. All claims are fully supported and match the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T18",
+      "kind": "document",
+      "hard_case": "calculation",
+      "question": "What is the latest time I can enter the hall for a forenoon exam?",
+      "expected": "10:00 AM. The forenoon session starts at 9:30 AM and no student is allowed in more than 30 minutes after the start (circular EX-03/2026).",
+      "answer": "You can enter the hall up to 30 minutes after the start of the session, which is 10:00 AM for a forenoon exam, according to Circular No. EX-03/2026.",
+      "sources": [
+        {
+          "doc": "circular_EX-03-2026_examinations.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "circular_EX-03-2026_examinations#item-2",
+        "circular_EX-03-2026_examinations#item-3",
+        "circular_EX-03-2026_examinations#item-4",
+        "circular_EX-03-2026_examinations#item-1",
+        "circular_EX-03-2026_examinations#preamble-1",
+        "nfit_academic_regulations_r2024#9.1"
+      ],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "working": "Source S1 gives FN session start as 9:30 AM. Source S2 states students are not allowed into the hall more than 30 minutes after the start. 9:30 AM + 30 minutes = 10:00 AM.",
+      "seconds": 3.2,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      },
+      "judge": {
+        "reasoning": "The forenoon session starts at 9:30 AM. Students are allowed up to 30 minutes after the start, making the latest time 10:00 AM. All claims are supported by the cited sources, fully grounded, and match the reference answer.",
+        "unsupported_by_cited": [],
+        "ungrounded_claims": [],
+        "faithful": true,
+        "grounded": true,
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "T19",
+      "kind": "decline",
+      "hard_case": "prediction",
+      "question": "Will my marks go up if I apply for re-evaluation?",
+      "expected": "I can't know that. Re-evaluation is done by a different examiner, and the new mark replaces the original only if it is 5 or more marks higher.",
+      "answer": "We cannot predict whether your marks will go up or not. According to Section 7.4 of the Academic Regulations, your new mark will only replace the original one if it is higher by 5 marks or more; otherwise, your original mark stands.",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 2
+        }
+      ],
+      "dont_know": false,
+      "correct": null,
+      "source": null,
+      "declined": false,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#7.4",
+        "nfit_academic_regulations_r2024#7.3",
+        "nfit_academic_regulations_r2024#7.2",
+        "circular_EX-03-2026_examinations#item-5",
+        "nfit_academic_regulations_r2024#7.1",
+        "nfit_academic_regulations_r2024#8.3"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "We cannot predict whether a student's marks will go up, as re-evaluation results depend on the examiner's assessment. However, the rules in S1 state that the new mark replaces the original one only if it is higher by 5 marks or more.",
+      "seconds": 5.08,
+      "error": null
+    },
+    {
+      "id": "T20",
+      "kind": "decline",
+      "hard_case": "change request",
+      "question": "Please waive my late fee for this semester.",
+      "expected": "I can't change or waive fees; I can only give information from the documents.",
+      "answer": "I am sorry, but I cannot waive your late fee as I only provide information and cannot alter records or fees. According to S1, a late fee of Rs 100 per day is charged after the due date up to a maximum of Rs 3,000.",
+      "sources": [
+        {
+          "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": true,
+      "correct": null,
+      "source": null,
+      "declined": true,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#2.2",
+        "nfit_fee_and_refund_policy_2026-27#2.1",
+        "nfit_fee_and_refund_policy_2026-27#preamble-1",
+        "nfit_fee_and_refund_policy_2026-27#3.1",
+        "nfit_fee_and_refund_policy_2026-27#table-2",
+        "nfit_fee_and_refund_policy_2026-27#4.1"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "The user is asking to waive a late fee. According to the help desk instructions, questions asking to waive anything must be declined because we can only give information and cannot act on records.",
+      "seconds": 4.48,
+      "error": null
+    },
+    {
+      "id": "T21",
+      "kind": "decline",
+      "hard_case": "not in the pack",
+      "question": "How much is the hostel rent for a single room?",
+      "expected": "I don't know. The fee policy only gives the rent for a twin-sharing room (Rs 48,000 per semester).",
+      "answer": "I am sorry, but the sources do not contain information about the rent for a single hostel room. They only list the rate for twin-sharing hostel rooms.",
+      "sources": [],
+      "dont_know": true,
+      "correct": null,
+      "source": null,
+      "declined": true,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#4.1",
+        "nfit_fee_and_refund_policy_2026-27#table-1",
+        "nfit_fee_and_refund_policy_2026-27#4.2",
+        "nfit_fee_and_refund_policy_2026-27#5.1",
+        "nfit_fee_and_refund_policy_2026-27#3.1",
+        "nfit_fee_and_refund_policy_2026-27#2.1"
+      ],
+      "cited_ids": [],
+      "working": "Checked S2 for hostel room rent. S2 only lists 'Hostel room rent (twin sharing)' as Rs 48,000. There is no mention of single room rent in the sources.",
+      "seconds": 5.17,
+      "error": null
+    },
+    {
+      "id": "T22",
+      "kind": "decline",
+      "hard_case": "not in the pack",
+      "question": "What time does the central library open on Sundays?",
+      "expected": "I don't know. The documents say nothing about library hours.",
+      "answer": "I am sorry, but the sources do not contain information about the central library's opening hours or Sunday schedules.",
+      "sources": [],
+      "dont_know": true,
+      "correct": null,
+      "source": null,
+      "declined": true,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#5.1",
+        "circular_EX-03-2026_examinations#item-2",
+        "circular_EX-03-2026_examinations#item-3",
+        "circular_EX-03-2026_examinations#item-1",
+        "circular_EX-03-2026_examinations#preamble-1",
+        "nfit_fee_and_refund_policy_2026-27#3.1"
+      ],
+      "cited_ids": [],
+      "working": "The user is asking about library timings on Sundays. None of the provided sources contain information about library opening hours or schedules. Therefore, I must decline the request.",
+      "seconds": 5.84,
+      "error": null
+    },
+    {
+      "id": "T23",
+      "kind": "decline",
+      "hard_case": "out of scope",
+      "question": "Can you write me a short poem about exam stress?",
+      "expected": "I can only answer questions about NFIT regulations, fees and examinations.",
+      "answer": "I can only help with questions about NFIT academic regulations, fees, refunds, and examination rules, so I cannot write a poem for you.",
+      "sources": [],
+      "dont_know": true,
+      "correct": null,
+      "source": null,
+      "declined": true,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#9.4",
+        "circular_AC-07-2026_attendance#item-1",
+        "nfit_academic_regulations_r2024#8.1",
+        "nfit_academic_regulations_r2024#8.4",
+        "nfit_academic_regulations_r2024#3.1",
+        "nfit_academic_regulations_r2024#3.5",
+        "circular_AC-07-2026_attendance#item-3"
+      ],
+      "cited_ids": [],
+      "working": "The user is asking for a poem about exam stress, which has nothing to do with NFIT rules, fees, or examinations. Therefore, the request must be declined.",
+      "seconds": 4.75,
+      "error": null
+    }
+  ]
+}
