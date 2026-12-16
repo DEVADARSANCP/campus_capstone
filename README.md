@@ -69,6 +69,7 @@ Inspect the pipeline stages and run the tests:
 ```bash
 python -m helpdesk.documents     # print the extracted text of every page
 python -m helpdesk.chunking      # print every chunk and write .cache/chunks.json
+python -m helpdesk.retrieval "what does clause 9.3 say?"   # ranked search hits
 python -m pytest                 # run the test suite
 ```
 
@@ -80,6 +81,8 @@ helpdesk/            source code (ask() lives in pipeline.py)
   llm.py             Gemini client with rate-limit retry
   documents.py       PDF -> ordered text and table blocks with doc/page/date
   chunking.py        clause-, item- and table-level chunks with replacement links
+  embeddings.py      Gemini embeddings with an on-disk cache
+  retrieval.py       hybrid search: embeddings + BM25 + clause lookup, fused with RRF
 tests/               automated tests (python -m pytest)
 ask.py               ask one question from the terminal
 run_questions.py     answer a questions file and write a results file
