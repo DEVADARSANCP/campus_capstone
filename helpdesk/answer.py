@@ -17,11 +17,16 @@ from helpdesk.retrieval import Hit
 
 
 class ModelReply(BaseModel):
-    """The structure Gemini must return (kept flat: the endpoint handles flat schemas best)."""
+    """The structure Gemini must return (kept flat: the endpoint handles flat schemas best).
+
+    Field order matters: the model writes the fields in this order, so it
+    reasons first (working), then decides whether to decline (dont_know),
+    and only then writes the answer, which must agree with that decision.
+    """
     working: str = Field(description="Short private notes: which sources apply, which is newer, and any arithmetic.")
+    dont_know: bool = Field(description="True when declining: not in the sources, a prediction, or a request to change something.")
     answer: str = Field(description="The reply to the student, in plain words.")
     source_ids: list[str] = Field(description='Ids of the sources used, e.g. ["S1", "S3"].')
-    dont_know: bool = Field(description="True when declining: not in the sources, a prediction, or a request to change something.")
 
 
 @dataclass
