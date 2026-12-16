@@ -85,6 +85,23 @@ python -m helpdesk.retrieval "what does clause 9.3 say?"   # ranked search hits
 python -m pytest                 # run the test suite
 ```
 
+## Evaluation
+
+```bash
+python eval/evaluate.py                     # own test set (eval/test_set.json), with LLM judge
+python eval/evaluate.py --questions data/questions/sample_questions.json
+python eval/evaluate.py --mode bm25 --label bm25-only --no-judge   # an experiment
+```
+
+The report covers:
+- the official 50-point score, cross-checked against `data/score.py`
+- answer, source and decline accuracy, false refusals and missed declines
+- retrieval hit@k, recall@k and MRR, measured before the model
+- a Gemini judge for groundedness (hallucinations), faithfulness to citations, and agreement with the reference answer
+- pass rate per hard case, and latency
+
+Each run is saved to `eval/reports/`. Experiments are recorded in `eval/experiments.md`.
+
 ## Project structure
 
 ```
@@ -101,7 +118,12 @@ helpdesk/            source code (ask() lives in pipeline.py)
 tests/               automated tests (python -m pytest)
 ask.py               ask one question from the terminal
 run_questions.py     answer a questions file and write a results file
-eval/                test set, evaluation script and experiment log
+eval/
+  test_set.json      23 own questions with expected answers and sources
+  evaluate.py        runs the test set and writes a report
+  metrics.py         scoring functions (score.py rules, retrieval, declines)
+  judge.py           Gemini judge: grounded / faithful / matches reference
+  reports/           saved JSON report of every evaluation run
 ```
 
 ## Scores
