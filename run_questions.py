@@ -35,7 +35,7 @@ def run(questions_path: Path, results_path: Path) -> list[dict]:
         print(f"[{n}/{len(questions)}] {item['id']} {status} in {time.time() - t0:.1f}s", file=sys.stderr)
 
         # Save after every question, so an interrupted run keeps what it has done.
-        results_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+        results_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
 
     print(f"Done: {len(results)} questions in {time.time() - started:.0f}s -> {results_path}", file=sys.stderr)
     return results

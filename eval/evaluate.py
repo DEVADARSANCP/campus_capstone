@@ -207,7 +207,7 @@ def run_retrieval_only(questions: list[dict], questions_path: Path, mode: str, t
                       "questions_file": questions_path.as_posix(), "mode": mode, "top_k": top_k,
                       "retrieval_only": True, "embed_model": config.EMBED_MODEL, "rrf_k": config.RRF_K},
               "summary": summary, "rows": rows}
-    out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     print(f"  report: {out.relative_to(ROOT).as_posix()}")
 
 
@@ -267,7 +267,7 @@ def main() -> None:
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     stem = f"{datetime.now():%Y%m%d-%H%M%S}_{questions_path.stem}_{label}"
     out = REPORTS_DIR / f"{stem}.json"
-    out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
     print(f"\nReport saved to {out.relative_to(ROOT).as_posix()}")
 
 

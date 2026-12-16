@@ -200,7 +200,7 @@ def build_chunks(pages: list[Page] | None = None) -> list[Chunk]:
 def save_chunks(chunks: list[Chunk], path=config.CACHE_DIR / "chunks.json") -> None:
     """Write the chunks to a JSON file for inspection and debugging."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps([asdict(c) for c in chunks], indent=2, ensure_ascii=False), encoding="utf-8")
+    path.write_text(json.dumps([asdict(c) for c in chunks], indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
