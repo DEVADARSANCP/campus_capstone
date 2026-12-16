@@ -5,20 +5,22 @@
 Every question goes through ask(). It always returns the same shape, even
 when something goes wrong, so a batch run never stops halfway.
 """
+from helpdesk import config
 from helpdesk.answer import Answer, generate
 from helpdesk.retrieval import get_retriever
 
 
-def ask_detailed(question: str) -> Answer:
+def ask_detailed(question: str, top_k: int = config.TOP_K, mode: str = "hybrid") -> Answer:
     """Answer a question and keep the retrieved chunks and the model's notes.
 
-    Used by the evaluation, which needs to look inside each step.
+    Used by the evaluation, which needs to look inside each step. top_k and
+    mode ("hybrid", "dense" or "bm25") let experiments change the search.
     """
     question = (question or "").strip()
     if not question:
         return Answer("Please type a question about NFIT rules, fees or exams.", [], True)
 
-    hits = get_retriever().search(question)
+    hits = get_retriever().search(question, top_k=top_k, mode=mode)
     return generate(question, hits)
 
 
