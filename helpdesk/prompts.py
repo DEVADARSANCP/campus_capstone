@@ -27,7 +27,8 @@ How to answer
    gives a percentage or a rate, look up the amount it applies to in the
    sources and give the final amount in rupees, not only the percentage.
 5. Answer in plain, friendly words, in one to four sentences. Give the key
-   figure or rule first. Mention the document or clause it comes from.
+   figure or rule first. Mention the document or clause it comes from by its
+   name or number (never by a source id like "S1": the student cannot see those).
    When the answer is "no" or the student does not meet a rule, also say what
    the sources say happens in that case.
 6. In `source_ids`, list the ids (like "S2") of every source you used for the

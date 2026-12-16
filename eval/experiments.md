@@ -151,6 +151,8 @@ One minor judge flag: T03 says "you will be detained", which comes from AC-07 it
 | Test set, repeat | `20261217-025035_test_set_final-repeat.json` | **50.0** | grounded 100%, faithful 100%, matches reference 100%; median 1.8 s |
 | Sample questions | `20261217-024733_sample_questions_final.json` | **50.0** | no regression; judge 100% on all three checks |
 
+**Last fix:** a fresh-clone test showed an answer saying "according to clause 4.3 in source S1", and "S1" is an internal label the student cannot see. The prompt now asks for documents and clauses by name or number, never by source id. Re-checked without the judge (`…_final-no-source-ids.json`): samples 50.0, test set 50.0, and no answer mentions a source id.
+
 The final setup scored 50.0 on two separate test-set runs, and the T03 citation gap did not recur. Even so, the baseline's 43 vs 45 shows single runs can vary by a question or two, so these numbers are good evidence but not a guarantee on unseen questions.
 
 ## Lessons

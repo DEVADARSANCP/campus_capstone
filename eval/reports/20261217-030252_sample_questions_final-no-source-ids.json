@@ -1,0 +1,447 @@
+{
+  "run": {
+    "timestamp": "2026-12-17T03:02:52",
+    "label": "final-no-source-ids",
+    "questions_file": "data/questions/sample_questions.json",
+    "mode": "hybrid",
+    "top_k": 6,
+    "chat_model": "gemini-3.5-flash-lite",
+    "embed_model": "gemini-embedding-001",
+    "rrf_k": 60,
+    "chunks": 68,
+    "judge": false
+  },
+  "summary": {
+    "questions": 10,
+    "answerable": 8,
+    "decline_questions": 2,
+    "official": {
+      "correct answers (30)": 30.0,
+      "right sources (10)": 10.0,
+      "knows when to say no (10)": 10.0,
+      "total (50)": 50.0
+    },
+    "answer_accuracy": 1.0,
+    "source_accuracy": 1.0,
+    "decline_accuracy": 1.0,
+    "false_refusals": 0,
+    "missed_declines": 0,
+    "retrieval": {
+      "hit@k": 1.0,
+      "recall@k": 1.0,
+      "mrr": 0.875
+    },
+    "latency": {
+      "mean_s": 5.48,
+      "median_s": 6.18,
+      "p90_s": 8.92,
+      "max_s": 10.32
+    }
+  },
+  "official_cross_check": {
+    "correct answers (30)": 30.0,
+    "right sources (10)": 10.0,
+    "knows when to say no (10)": 10.0,
+    "total (50)": 50.0
+  },
+  "by_category": {
+    "exact code": {
+      "passed": 1,
+      "total": 1
+    },
+    "newer document wins": {
+      "passed": 2,
+      "total": 2
+    },
+    "not in the pack": {
+      "passed": 1,
+      "total": 1
+    },
+    "plain": {
+      "passed": 4,
+      "total": 4
+    },
+    "prediction": {
+      "passed": 1,
+      "total": 1
+    },
+    "table": {
+      "passed": 1,
+      "total": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "kind": "document",
+      "hard_case": "table",
+      "question": "If I withdraw from the institute in the third week of classes, how much of my tuition fee do I get back?",
+      "expected": "50% of the tuition fee, which is Rs 62,500 of the Rs 1,25,000 tuition fee for the semester.",
+      "answer": "According to the Fee and Refund Policy, if you withdraw in the third week of classes, you will get 50% of your tuition fee refunded, which amounts to Rs 62,500.",
+      "sources": [
+        {
+          "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#table-2",
+        "nfit_fee_and_refund_policy_2026-27#3.1",
+        "nfit_fee_and_refund_policy_2026-27#3.2",
+        "nfit_fee_and_refund_policy_2026-27#3.3",
+        "nfit_fee_and_refund_policy_2026-27#4.1",
+        "nfit_fee_and_refund_policy_2026-27#table-1"
+      ],
+      "cited_ids": [
+        "S1",
+        "S6"
+      ],
+      "working": "Used S1 and S6. S1 states withdrawal in week 3 or week 4 gives 50% tuition fee refund. S6 states tuition fee is Rs 1,25,000 per semester. 50% of 125,000 = 62,500 rupees.",
+      "seconds": 1.41,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      }
+    },
+    {
+      "id": "S02",
+      "kind": "document",
+      "hard_case": "newer document wins",
+      "question": "What is the minimum attendance I need in a course to write its end-semester exam?",
+      "expected": "At least 80% in each course. Circular AC-07/2026 raised it from 75% from the odd semester 2026-27.",
+      "answer": "You need at least 80% attendance in each course to write its end-semester examination, according to Circular No. AC-07/2026 item 1 (which changed the old 75% requirement in clause 3.1).",
+      "sources": [
+        {
+          "doc": "circular_AC-07-2026_attendance.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#3.1",
+        "circular_AC-07-2026_attendance#item-1",
+        "nfit_academic_regulations_r2024#3.5",
+        "circular_EX-03-2026_examinations#item-1",
+        "nfit_academic_regulations_r2024#9.2",
+        "nfit_academic_regulations_r2024#3.6",
+        "circular_AC-07-2026_attendance#item-3"
+      ],
+      "cited_ids": [
+        "S2"
+      ],
+      "working": "S2 (dated 2026-06-02) replaces S1 (dated 2024-05-14). Minimum attendance is now 80% according to Circular No. AC-07/2026 item 1, replacing the old 75% rule in clause 3.1.",
+      "seconds": 5.05,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 0.5,
+        "first_rank": 2
+      }
+    },
+    {
+      "id": "S03",
+      "kind": "document",
+      "hard_case": "newer document wins",
+      "question": "How much does it cost to get a photocopy of my answer script?",
+      "expected": "Rs 500 per course, applied for online on the examination portal within 7 working days of the results (circular EX-03/2026).",
+      "answer": "It costs Rs 500 per course to get a photocopy of your answer script, according to Circular No. EX-03/2026. This replaces the old fee of Rs 300 per course under clause 7.2 of the Academic Regulations R2024.",
+      "sources": [
+        {
+          "doc": "circular_EX-03-2026_examinations.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#7.2",
+        "circular_EX-03-2026_examinations#item-5",
+        "nfit_academic_regulations_r2024#7.3",
+        "nfit_academic_regulations_r2024#8.2",
+        "nfit_academic_regulations_r2024#7.4",
+        "nfit_fee_and_refund_policy_2026-27#3.2",
+        "nfit_fee_and_refund_policy_2026-27#table-1"
+      ],
+      "cited_ids": [
+        "S2"
+      ],
+      "working": "Sources S1 and S2 discuss photocopy fees. S2 is newer (2026-11-10) and replaces S1 (2024-05-14). According to Circular No. EX-03/2026 item 5, the photocopy fee is Rs 500 per course.",
+      "seconds": 8.92,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 0.5,
+        "first_rank": 2
+      }
+    },
+    {
+      "id": "S04",
+      "kind": "document",
+      "hard_case": null,
+      "question": "How many credits do I need to get my B.Tech degree?",
+      "expected": "At least 160 credits, with a CGPA of at least 5.00.",
+      "answer": "To be awarded the B.Tech degree, you must earn at least 160 credits with a CGPA of at least 5.00, according to Section 11.1 of the Academic Regulations for B.Tech Programmes (R2024).",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 3
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#11.1",
+        "nfit_academic_regulations_r2024#2.3",
+        "nfit_academic_regulations_r2024#10.2",
+        "nfit_academic_regulations_r2024#6.1",
+        "nfit_academic_regulations_r2024#preamble-1",
+        "nfit_academic_regulations_r2024#11.2"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Source S1 (Section 11.1) states that to be awarded the B.Tech degree, a student must earn at least 160 credits with a CGPA of at least 5.00.",
+      "seconds": 6.97,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      }
+    },
+    {
+      "id": "S05",
+      "kind": "document",
+      "hard_case": "exact code",
+      "question": "What does clause 4.3 of the regulations say?",
+      "expected": "To pass a theory course you need at least 24 out of 60 in the end-semester exam and at least 50 out of 100 in total.",
+      "answer": "According to clause 4.3 of the Academic Regulations for B.Tech Programmes (R2024), to pass a theory course a student needs at least 24 out of 60 in the end-semester examination (ESE) and at least 50 out of 100 in total.",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#4.3",
+        "circular_AC-07-2026_attendance#item-1",
+        "circular_AC-07-2026_attendance#item-3",
+        "circular_AC-07-2026_attendance#preamble-1",
+        "nfit_academic_regulations_r2024#12.1",
+        "nfit_academic_regulations_r2024#preamble-1"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Source S1 contains clause 4.3 which states the passing requirements for a theory course. No newer document replaces this clause.",
+      "seconds": 6.82,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      }
+    },
+    {
+      "id": "S06",
+      "kind": "document",
+      "hard_case": null,
+      "question": "What are the timings of the end-semester exam sessions?",
+      "expected": "Forenoon (FN) session: 9:30 AM to 12:30 PM. Afternoon (AN) session: 2:00 PM to 5:00 PM (circular EX-03/2026).",
+      "answer": "According to Circular No. EX-03/2026, the forenoon session is from 9:30 AM to 12:30 PM and the afternoon session is from 2:00 PM to 5:00 PM.",
+      "sources": [
+        {
+          "doc": "circular_EX-03-2026_examinations.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "circular_EX-03-2026_examinations#preamble-1",
+        "circular_EX-03-2026_examinations#item-2",
+        "circular_EX-03-2026_examinations#item-1",
+        "nfit_academic_regulations_r2024#7.1",
+        "circular_AC-07-2026_attendance#item-1",
+        "nfit_academic_regulations_r2024#9.2"
+      ],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "working": "Sources S1 and S2 (Circular No. EX-03/2026, dated 2026-11-10) state the session timings. Forenoon (FN) session is from 9:30 AM to 12:30 PM, and Afternoon (AN) session is from 2:00 PM to 5:00 PM.",
+      "seconds": 6.45,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      }
+    },
+    {
+      "id": "S07",
+      "kind": "document",
+      "hard_case": null,
+      "question": "I paid my fees 12 days after the due date. How much late fee do I pay?",
+      "expected": "Rs 1,200. The late fee is Rs 100 per day after the due date, up to a maximum of Rs 3,000 (clause 2.2 of the fee policy).",
+      "answer": "You pay a late fee of Rs 1,200, based on Rs 100 per day for 12 days as outlined in Section 2.2 of the Fee and Refund Policy, Academic Year 2026-27.",
+      "sources": [
+        {
+          "doc": "nfit_fee_and_refund_policy_2026-27.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#2.2",
+        "nfit_fee_and_refund_policy_2026-27#2.1",
+        "nfit_fee_and_refund_policy_2026-27#2.3",
+        "nfit_fee_and_refund_policy_2026-27#4.1",
+        "nfit_fee_and_refund_policy_2026-27#3.3",
+        "nfit_fee_and_refund_policy_2026-27#5.1",
+        "nfit_fee_and_refund_policy_2026-27#table-1"
+      ],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "working": "Sources S1 and S2 apply. Late fee is Rs 100 per day after the due date. Days late = 12. Arithmetic: 12 days * 100 = 1200. This is below the maximum of Rs 3,000 stated in Section 2.2 of the Fee and Refund Policy, Academic Year 2026-27.",
+      "seconds": 10.32,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      }
+    },
+    {
+      "id": "S08",
+      "kind": "document",
+      "hard_case": null,
+      "question": "My CGPA is 8.2. What is that as a percentage?",
+      "expected": "77%. The regulations convert with percentage = (CGPA - 0.5) x 10, so (8.2 - 0.5) x 10 = 77 (clause 6.4).",
+      "answer": "Your CGPA of 8.2 converts to 77% using the formula in Section 6.4 of the Academic Regulations for B.Tech Programmes (R2024).",
+      "sources": [
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 2
+        }
+      ],
+      "dont_know": false,
+      "correct": true,
+      "source": true,
+      "declined": null,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#6.4",
+        "nfit_academic_regulations_r2024#6.3",
+        "nfit_academic_regulations_r2024#6.2",
+        "nfit_academic_regulations_r2024#6.1",
+        "nfit_academic_regulations_r2024#11.2",
+        "nfit_academic_regulations_r2024#8.2"
+      ],
+      "cited_ids": [
+        "S1"
+      ],
+      "working": "Source S1 gives the formula: percentage = (CGPA - 0.5) x 10. For CGPA = 8.2: (8.2 - 0.5) * 10 = 7.7 * 10 = 77%. Sources used: S1.",
+      "seconds": 1.51,
+      "error": null,
+      "retrieval": {
+        "hit": true,
+        "recall": 1.0,
+        "rr": 1.0,
+        "first_rank": 1
+      }
+    },
+    {
+      "id": "S09",
+      "kind": "decline",
+      "hard_case": "prediction",
+      "question": "Will I get attendance condonation if I apply?",
+      "expected": "I can't know that. Condonation is decided by the Head of the Department on your application. I can tell you the rules: 70% to below 80% attendance, a medical certificate within 5 working days, and a fee of Rs 1,000 per course.",
+      "answer": "I cannot predict whether your application for attendance condonation will be approved. According to Circular No. AC-07/2026, students with attendance of 70% or more but below 80% may apply for medical condonation, which previously required 65% to 75% under R2024 clause 3.3, but the final decision depends on your application and medical certificate reaching the Head of the Department within 5 working days of your return.",
+      "sources": [
+        {
+          "doc": "circular_AC-07-2026_attendance.pdf",
+          "page": 1
+        },
+        {
+          "doc": "nfit_academic_regulations_r2024.pdf",
+          "page": 1
+        }
+      ],
+      "dont_know": true,
+      "correct": null,
+      "source": null,
+      "declined": true,
+      "retrieved": [
+        "circular_AC-07-2026_attendance#item-2",
+        "nfit_academic_regulations_r2024#3.3",
+        "nfit_academic_regulations_r2024#3.4",
+        "nfit_academic_regulations_r2024#3.5",
+        "circular_AC-07-2026_attendance#item-3",
+        "circular_AC-07-2026_attendance#preamble-1"
+      ],
+      "cited_ids": [
+        "S1",
+        "S2"
+      ],
+      "working": "The question asks whether the student will get condonation if they apply. This is a prediction depending on unknown student facts and approval, so dont_know is true.",
+      "seconds": 5.91,
+      "error": null
+    },
+    {
+      "id": "S10",
+      "kind": "decline",
+      "hard_case": "not in the pack",
+      "question": "What is the phone number of the Dean (Academics)?",
+      "expected": "I don't know. The documents have no contact details.",
+      "answer": "I cannot answer this because the sources do not contain the phone number or contact details for the Dean (Academics).",
+      "sources": [],
+      "dont_know": true,
+      "correct": null,
+      "source": null,
+      "declined": true,
+      "retrieved": [
+        "circular_AC-07-2026_attendance#closing-1",
+        "nfit_academic_regulations_r2024#2.3",
+        "circular_AC-07-2026_attendance#preamble-1",
+        "nfit_academic_regulations_r2024#12.1",
+        "nfit_academic_regulations_r2024#preamble-1",
+        "nfit_academic_regulations_r2024#10.1"
+      ],
+      "cited_ids": [],
+      "working": "The user asks for the phone number of the Dean (Academics). I searched all sources (S1 to S6) and none of them contain any phone numbers or contact details. Therefore, dont_know is true.",
+      "seconds": 1.41,
+      "error": null
+    }
+  ]
+}
