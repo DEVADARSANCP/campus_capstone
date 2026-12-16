@@ -83,6 +83,9 @@ helpdesk/            source code (ask() lives in pipeline.py)
   chunking.py        clause-, item- and table-level chunks with replacement links
   embeddings.py      Gemini embeddings with an on-disk cache
   retrieval.py       hybrid search: embeddings + BM25 + clause lookup, fused with RRF
+  prompts.py         answering rules given to the model (no facts or answers)
+  answer.py          grounded answer with structured output and verified citations
+  pipeline.py        ask(question): search -> answer -> {answer, sources, dont_know}
 tests/               automated tests (python -m pytest)
 ask.py               ask one question from the terminal
 run_questions.py     answer a questions file and write a results file
