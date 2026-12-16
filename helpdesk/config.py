@@ -21,6 +21,9 @@ GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
 CHAT_MODEL = "gemini-3.5-flash-lite"          # writes the answers
 EMBED_MODEL = "gemini-embedding-001"          # turns chunks and questions into vectors
 
+# 0 = always pick the most likely wording: answers are repeatable run to run.
+TEMPERATURE = 0.0
+
 # Free-tier keys are rate limited, so calls are retried with a wait.
 MAX_RETRIES = 5
 
