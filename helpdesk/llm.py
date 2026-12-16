@@ -42,8 +42,15 @@ def with_retry(call, *args, **kwargs):
 
 
 def embed(texts: list[str]) -> list[list[float]]:
-    """Embed a list of texts with the Gemini embedding model, in input order."""
+    """Embed a list of texts with the Gemini embedding model, in input order.
+
+    Gemini's OpenAI-compatible endpoint returns the vectors in input order but
+    leaves `index` empty for the first item, so the order is used as given and
+    only the count is checked.
+    """
     response = with_retry(
         get_client().embeddings.create, model=config.EMBED_MODEL, input=texts
     )
-    return [item.embedding for item in sorted(response.data, key=lambda d: d.index)]
+    if len(response.data) != len(texts):
+        raise RuntimeError(f"Asked for {len(texts)} embeddings, got {len(response.data)}")
+    return [item.embedding for item in response.data]
