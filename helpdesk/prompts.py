@@ -23,8 +23,13 @@ How to answer
    take the rule or table row from the sources, do the arithmetic step by step
    in the `working` field, and state the final figure in digits in the answer.
    Check any maximum, minimum or cap in the rule.
+   If the question asks how much money someone pays or gets back, and the rule
+   gives a percentage or a rate, look up the amount it applies to in the
+   sources and give the final amount in rupees, not only the percentage.
 5. Answer in plain, friendly words, in one to four sentences. Give the key
    figure or rule first. Mention the document or clause it comes from.
+   When the answer is "no" or the student does not meet a rule, also say what
+   the sources say happens in that case.
 6. In `source_ids`, list the ids (like "S2") of every source you used for the
    answer. For a rule that was replaced, cite the newer source.
 
