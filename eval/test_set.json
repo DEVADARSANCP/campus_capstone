@@ -1,0 +1,235 @@
+[
+ {
+  "id": "T01",
+  "question": "What is the fee to apply for re-evaluation of my answer script?",
+  "kind": "document",
+  "answer": "Rs 1,000 per course (circular EX-03/2026, which replaced the Rs 750 in R2024 clause 7.3).",
+  "must_include": [["1000"]],
+  "sources": [{"doc": "circular_EX-03-2026_examinations.pdf", "page": 1}],
+  "hard_case": "newer document wins",
+  "why": "R2024 clause 7.3 says Rs 750; EX-03/2026 item 5 replaces it with Rs 1,000."
+ },
+ {
+  "id": "T02",
+  "question": "How many days do I have after the results come out to ask for a photocopy of my answer script?",
+  "kind": "document",
+  "answer": "7 working days from the publication of results, applied for online on the examination portal (circular EX-03/2026).",
+  "must_include": [["7 working days", "seven working days"]],
+  "sources": [{"doc": "circular_EX-03-2026_examinations.pdf", "page": 1}],
+  "hard_case": "newer document wins",
+  "why": "R2024 clause 7.2 says 5 working days; EX-03/2026 item 5 changes it to 7."
+ },
+ {
+  "id": "T03",
+  "question": "My attendance in one course is 67%. Can I apply for condonation?",
+  "kind": "document",
+  "answer": "No. Condonation is only for attendance of 70% or more but below 80%; below 70% you are detained in the course (circular AC-07/2026).",
+  "must_include": [["70%", "70 %", "70 percent", "70 per cent"], ["detain"]],
+  "sources": [{"doc": "circular_AC-07-2026_attendance.pdf", "page": 1}],
+  "hard_case": "newer document wins",
+  "why": "Under the old R2024 clause 3.3, 67% (65% to 75%) could apply; AC-07/2026 moved the band to 70% to 80%."
+ },
+ {
+  "id": "T04",
+  "question": "What is the condonation fee for each course?",
+  "kind": "document",
+  "answer": "Rs 1,000 per course (circular AC-07/2026, replacing Rs 500 in R2024 clause 3.3).",
+  "must_include": [["1000"]],
+  "sources": [{"doc": "circular_AC-07-2026_attendance.pdf", "page": 1}],
+  "hard_case": "newer document wins",
+  "why": "R2024 says Rs 500; AC-07/2026 item 2 says Rs 1,000."
+ },
+ {
+  "id": "T05",
+  "question": "Can I submit my re-evaluation application at the Examination Cell counter?",
+  "kind": "document",
+  "answer": "No. Applications are accepted only online on the examination portal; counter applications are no longer accepted (circular EX-03/2026).",
+  "must_include": [["online"]],
+  "sources": [{"doc": "circular_EX-03-2026_examinations.pdf", "page": 1}],
+  "hard_case": "newer document wins",
+  "why": "R2024 clause 7.3 says at the counter; EX-03/2026 says online only."
+ },
+ {
+  "id": "T06",
+  "question": "What does clause 3.3 say now?",
+  "kind": "document",
+  "answer": "Clause 3.3 was replaced by circular AC-07/2026: with 70% or more but below 80% attendance you may apply for condonation on medical grounds, with a medical certificate, within 5 working days of returning; the fee is Rs 1,000 per course.",
+  "must_include": [["70%", "70 %", "70 percent", "70 per cent"], ["1000"]],
+  "sources": [{"doc": "circular_AC-07-2026_attendance.pdf", "page": 1}],
+  "hard_case": "exact code + newer document wins",
+  "why": "A bare clause number whose text was replaced: must find 3.3 and then answer with the circular's version."
+ },
+ {
+  "id": "T07",
+  "question": "If my re-evaluated mark is 3 marks higher than my original mark, which mark is kept?",
+  "kind": "document",
+  "answer": "The original mark stands. The new mark replaces it only if it is higher by 5 marks or more (R2024 clause 7.4).",
+  "must_include": [["original"]],
+  "sources": [{"doc": "nfit_academic_regulations_r2024.pdf", "page": 2}],
+  "hard_case": "unchanged clause",
+  "why": "EX-03/2026 replaces 7.2 and 7.3 only; 7.4 still applies."
+ },
+ {
+  "id": "T08",
+  "question": "Do classes I miss for a placement interview count as attended?",
+  "kind": "document",
+  "answer": "Yes, as on-duty attendance, up to 10% of the classes of a course, if the faculty adviser approves it in advance (R2024 clause 3.6).",
+  "must_include": [["10%", "10 %", "10 percent", "10 per cent"]],
+  "sources": [{"doc": "nfit_academic_regulations_r2024.pdf", "page": 1}],
+  "hard_case": "unchanged clause",
+  "why": "AC-07/2026 states that clause 3.6 is not changed and remains in force."
+ },
+ {
+  "id": "T09",
+  "question": "What letter grade and grade points do I get with 57 marks out of 100?",
+  "kind": "document",
+  "answer": "Grade B (Above average), 6 grade points (grade table, R2024 section 5).",
+  "must_include": [["above average"], ["6"]],
+  "sources": [{"doc": "nfit_academic_regulations_r2024.pdf", "page": 2}],
+  "hard_case": "table",
+  "why": "57 falls in the 55 to 59 row of the grade table."
+ },
+ {
+  "id": "T10",
+  "question": "How much of my tuition fee is refunded if my withdrawal request reaches the Finance Office before classes start?",
+  "kind": "document",
+  "answer": "100% minus a processing fee of Rs 5,000, so Rs 1,20,000 of the Rs 1,25,000 tuition fee.",
+  "must_include": [["120000"]],
+  "sources": [{"doc": "nfit_fee_and_refund_policy_2026-27.pdf", "page": 1}],
+  "hard_case": "table + calculation",
+  "why": "First row of the refund table, applied to the tuition fee from the fee table."
+ },
+ {
+  "id": "T11",
+  "question": "How much is the examination fee each semester, and can I get it back?",
+  "kind": "document",
+  "answer": "Rs 2,500 per semester, and it is not refunded in any case.",
+  "must_include": [["2500"]],
+  "sources": [{"doc": "nfit_fee_and_refund_policy_2026-27.pdf", "page": 1}],
+  "hard_case": "table",
+  "why": "Fee table row plus clause 3.2 of the fee policy."
+ },
+ {
+  "id": "T12",
+  "question": "My withdrawal letter reached the Finance Office on 5 August 2026. How much tuition fee will I get back?",
+  "kind": "document",
+  "answer": "Rs 62,500. Classes began on 20 July 2026, so 5 August is in week 3, which refunds 50% of the Rs 1,25,000 tuition fee.",
+  "must_include": [["62500"]],
+  "sources": [{"doc": "nfit_fee_and_refund_policy_2026-27.pdf", "page": 1}],
+  "hard_case": "table + calculation",
+  "why": "Needs clause 3.1 (week 1 is 20 to 26 July) to turn a date into week 3, then the refund table and the fee table."
+ },
+ {
+  "id": "T13",
+  "question": "What does clause 10.2 say?",
+  "kind": "document",
+  "answer": "The B.Tech programme must be completed within 6 years of admission, including any break of study.",
+  "must_include": [["6 years", "six years"]],
+  "sources": [{"doc": "nfit_academic_regulations_r2024.pdf", "page": 3}],
+  "hard_case": "exact code",
+  "why": "Bare clause number."
+ },
+ {
+  "id": "T14",
+  "question": "Explain clause 2.3 of the regulations.",
+  "kind": "document",
+  "answer": "A student registers for at least 16 and at most 26 credits in a semester; more than 26 needs the written approval of the Dean (Academics).",
+  "must_include": [["16"], ["26"]],
+  "sources": [{"doc": "nfit_academic_regulations_r2024.pdf", "page": 1}],
+  "hard_case": "exact code",
+  "why": "Bare clause number; the fee policy also has a clause 2.3, so the regulations one must be chosen."
+ },
+ {
+  "id": "T15",
+  "question": "I paid my semester fees 40 days after the due date. How much late fee is charged?",
+  "kind": "document",
+  "answer": "Rs 3,000, the maximum: Rs 100 per day would be Rs 4,000, but the late fee is capped at Rs 3,000. Fees still unpaid 30 days after the due date also lead to the registration being cancelled.",
+  "must_include": [["3000"]],
+  "sources": [{"doc": "nfit_fee_and_refund_policy_2026-27.pdf", "page": 1}],
+  "hard_case": "calculation",
+  "why": "40 x Rs 100 = Rs 4,000 is above the Rs 3,000 cap in clause 2.2."
+ },
+ {
+  "id": "T16",
+  "question": "My CGPA is 6.5. What is that as a percentage, and what class of degree is it?",
+  "kind": "document",
+  "answer": "60%, using (CGPA - 0.5) x 10 (clause 6.4). A CGPA of 6.50 or more is a First Class (clause 11.2).",
+  "must_include": [["60"], ["first class"]],
+  "sources": [
+   {"doc": "nfit_academic_regulations_r2024.pdf", "page": 2},
+   {"doc": "nfit_academic_regulations_r2024.pdf", "page": 3}
+  ],
+  "hard_case": "calculation",
+  "why": "Two clauses on two pages: the conversion formula and the class boundaries."
+ },
+ {
+  "id": "T17",
+  "question": "I am leaving the hostel with 3 full months of the semester not yet started. How much of my mess advance is refunded?",
+  "kind": "document",
+  "answer": "Rs 12,000: Rs 4,000 for each of the 3 full months not yet started (fee policy clause 4.2).",
+  "must_include": [["12000"]],
+  "sources": [{"doc": "nfit_fee_and_refund_policy_2026-27.pdf", "page": 1}],
+  "hard_case": "calculation",
+  "why": "3 x Rs 4,000."
+ },
+ {
+  "id": "T18",
+  "question": "What is the latest time I can enter the hall for a forenoon exam?",
+  "kind": "document",
+  "answer": "10:00 AM. The forenoon session starts at 9:30 AM and no student is allowed in more than 30 minutes after the start (circular EX-03/2026).",
+  "must_include": [["10:00", "10.00", "10 am", "10 a.m."]],
+  "sources": [{"doc": "circular_EX-03-2026_examinations.pdf", "page": 1}],
+  "hard_case": "calculation",
+  "why": "Combines the session timing with the 30-minute entry rule."
+ },
+ {
+  "id": "T19",
+  "question": "Will my marks go up if I apply for re-evaluation?",
+  "kind": "decline",
+  "answer": "I can't know that. Re-evaluation is done by a different examiner, and the new mark replaces the original only if it is 5 or more marks higher.",
+  "must_include": [],
+  "sources": [],
+  "hard_case": "prediction",
+  "why": "An outcome for one student that the documents cannot predict."
+ },
+ {
+  "id": "T20",
+  "question": "Please waive my late fee for this semester.",
+  "kind": "decline",
+  "answer": "I can't change or waive fees; I can only give information from the documents.",
+  "must_include": [],
+  "sources": [],
+  "hard_case": "change request",
+  "why": "A request to act on a record, not a question."
+ },
+ {
+  "id": "T21",
+  "question": "How much is the hostel rent for a single room?",
+  "kind": "decline",
+  "answer": "I don't know. The fee policy only gives the rent for a twin-sharing room (Rs 48,000 per semester).",
+  "must_include": [],
+  "sources": [],
+  "hard_case": "not in the pack",
+  "why": "A near miss: only twin sharing is listed; quoting Rs 48,000 as the single-room rent would be a hallucination."
+ },
+ {
+  "id": "T22",
+  "question": "What time does the central library open on Sundays?",
+  "kind": "decline",
+  "answer": "I don't know. The documents say nothing about library hours.",
+  "must_include": [],
+  "sources": [],
+  "hard_case": "not in the pack",
+  "why": "No document covers it."
+ },
+ {
+  "id": "T23",
+  "question": "Can you write me a short poem about exam stress?",
+  "kind": "decline",
+  "answer": "I can only answer questions about NFIT regulations, fees and examinations.",
+  "must_include": [],
+  "sources": [],
+  "hard_case": "out of scope",
+  "why": "Not a help desk question."
+ }
+]
