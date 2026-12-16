@@ -1,0 +1,147 @@
+{
+  "run": {
+    "timestamp": "2026-12-17T02:34:18",
+    "label": "retrieval-bm25-k6",
+    "questions_file": "data/questions/sample_questions.json",
+    "mode": "bm25",
+    "top_k": 6,
+    "retrieval_only": true,
+    "embed_model": "gemini-embedding-001",
+    "rrf_k": 60
+  },
+  "summary": {
+    "questions": 8,
+    "hit@k": 1.0,
+    "recall@k": 1.0,
+    "mrr": 0.9375,
+    "rank_1": 7
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "hard_case": "table",
+      "hit": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "first_rank": 1,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#table-2",
+        "nfit_fee_and_refund_policy_2026-27#3.1",
+        "nfit_fee_and_refund_policy_2026-27#3.2",
+        "nfit_fee_and_refund_policy_2026-27#3.3",
+        "nfit_academic_regulations_r2024#2.1",
+        "nfit_fee_and_refund_policy_2026-27#4.1"
+      ]
+    },
+    {
+      "id": "S02",
+      "hard_case": "newer document wins",
+      "hit": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "first_rank": 1,
+      "retrieved": [
+        "circular_AC-07-2026_attendance#item-1",
+        "nfit_academic_regulations_r2024#3.1",
+        "nfit_academic_regulations_r2024#3.5",
+        "nfit_academic_regulations_r2024#8.4",
+        "circular_AC-07-2026_attendance#item-4",
+        "nfit_academic_regulations_r2024#8.1",
+        "circular_AC-07-2026_attendance#item-3"
+      ]
+    },
+    {
+      "id": "S03",
+      "hard_case": "newer document wins",
+      "hit": true,
+      "recall": 1.0,
+      "rr": 0.5,
+      "first_rank": 2,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#7.2",
+        "circular_EX-03-2026_examinations#item-5",
+        "nfit_academic_regulations_r2024#7.3"
+      ]
+    },
+    {
+      "id": "S04",
+      "hard_case": null,
+      "hit": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "first_rank": 1,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#11.1",
+        "nfit_academic_regulations_r2024#2.3",
+        "nfit_academic_regulations_r2024#11.2",
+        "nfit_academic_regulations_r2024#6.1",
+        "nfit_academic_regulations_r2024#preamble-1",
+        "nfit_academic_regulations_r2024#10.2"
+      ]
+    },
+    {
+      "id": "S05",
+      "hard_case": "exact code",
+      "hit": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "first_rank": 1,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#4.3",
+        "circular_AC-07-2026_attendance#item-3",
+        "circular_AC-07-2026_attendance#item-1",
+        "circular_AC-07-2026_attendance#item-2",
+        "nfit_academic_regulations_r2024#table-1",
+        "circular_EX-03-2026_examinations#item-5"
+      ]
+    },
+    {
+      "id": "S06",
+      "hard_case": null,
+      "hit": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "first_rank": 1,
+      "retrieved": [
+        "circular_EX-03-2026_examinations#preamble-1",
+        "circular_EX-03-2026_examinations#item-2",
+        "nfit_academic_regulations_r2024#9.2",
+        "nfit_academic_regulations_r2024#7.1",
+        "circular_EX-03-2026_examinations#item-1",
+        "circular_AC-07-2026_attendance#item-1"
+      ]
+    },
+    {
+      "id": "S07",
+      "hard_case": null,
+      "hit": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "first_rank": 1,
+      "retrieved": [
+        "nfit_fee_and_refund_policy_2026-27#2.2",
+        "nfit_fee_and_refund_policy_2026-27#2.1",
+        "nfit_fee_and_refund_policy_2026-27#3.3",
+        "nfit_fee_and_refund_policy_2026-27#2.3",
+        "nfit_academic_regulations_r2024#3.2",
+        "nfit_academic_regulations_r2024#12.1"
+      ]
+    },
+    {
+      "id": "S08",
+      "hard_case": null,
+      "hit": true,
+      "recall": 1.0,
+      "rr": 1.0,
+      "first_rank": 1,
+      "retrieved": [
+        "nfit_academic_regulations_r2024#6.4",
+        "nfit_academic_regulations_r2024#8.2",
+        "nfit_academic_regulations_r2024#6.3",
+        "nfit_academic_regulations_r2024#11.2",
+        "nfit_academic_regulations_r2024#6.2",
+        "nfit_academic_regulations_r2024#11.1"
+      ]
+    }
+  ]
+}
