@@ -171,6 +171,46 @@ def print_report(summary: dict, categories: dict, rows: list[dict], cross_check:
             print(f"    error: {row['error']}")
 
 
+def run_retrieval_only(questions: list[dict], questions_path: Path, mode: str, top_k: int, label: str) -> None:
+    """Measure search alone: which expected pages reach the model, and how high.
+
+    Cheap enough to compare search settings often: only question embeddings
+    are needed (and those are cached), no answer or judge calls.
+    """
+    retriever = get_retriever()
+    rows = []
+    for q in questions:
+        if not q.get("sources"):
+            continue                       # decline questions have no expected page
+        hits = retriever.search(q["question"], top_k=top_k, mode=mode)
+        m = metrics.retrieval_metrics(q["sources"], [(h.chunk.doc, h.chunk.page) for h in hits])
+        rows.append({"id": q["id"], "hard_case": q.get("hard_case"), **m,
+                     "retrieved": [h.chunk.chunk_id for h in hits]})
+
+    summary = {
+        "questions": len(rows),
+        "hit@k": metrics.mean([r["hit"] for r in rows]),
+        "recall@k": metrics.mean([r["recall"] for r in rows]),
+        "mrr": metrics.mean([r["rr"] for r in rows]),
+        "rank_1": sum(r["first_rank"] == 1 for r in rows),
+    }
+    print(f"\n=== Retrieval only: mode={mode} top_k={top_k} on {questions_path.name} ===")
+    print(f"  hit@k {100 * summary['hit@k']:.1f}%   recall@k {100 * summary['recall@k']:.1f}%   "
+          f"MRR {summary['mrr']:.3f}   right page ranked 1st: {summary['rank_1']}/{len(rows)}")
+    print("  first relevant rank per question: "
+          + " ".join(f"{r['id']}:{r['first_rank'] or '-'}" for r in rows))
+
+    label = label or f"retrieval-{mode}-k{top_k}"
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    out = REPORTS_DIR / f"{datetime.now():%Y%m%d-%H%M%S}_{questions_path.stem}_{label}.json"
+    report = {"run": {"timestamp": datetime.now().isoformat(timespec="seconds"), "label": label,
+                      "questions_file": questions_path.as_posix(), "mode": mode, "top_k": top_k,
+                      "retrieval_only": True, "embed_model": config.EMBED_MODEL, "rrf_k": config.RRF_K},
+              "summary": summary, "rows": rows}
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"  report: {out.relative_to(ROOT).as_posix()}")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Evaluate the NFIT help desk.")
@@ -179,11 +219,17 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=config.TOP_K)
     parser.add_argument("--no-judge", action="store_true", help="skip the LLM judge")
     parser.add_argument("--label", default="", help="short name for this run, used in the report file name")
+    parser.add_argument("--retrieval-only", action="store_true",
+                        help="only measure search (hit@k, recall@k, MRR); no answer model calls")
     args = parser.parse_args()
 
     questions_path = Path(args.questions)
     questions = json.loads(questions_path.read_text(encoding="utf-8"))
     retriever = get_retriever()
+
+    if args.retrieval_only:
+        run_retrieval_only(questions, questions_path, args.mode, args.top_k, args.label)
+        return
 
     rows = []
     for n, q in enumerate(questions, start=1):
