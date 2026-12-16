@@ -30,6 +30,8 @@ MAX_RETRIES = 5
 # --- Retrieval ----------------------------------------------------------------
 TOP_K = 6          # chunks passed to the answer model
 RRF_K = 60         # Reciprocal Rank Fusion constant (standard value from the RRF paper)
+# Add chunks that point to a retrieved section ("see section 3"); see experiments.md, exp. 3.
+FOLLOW_CROSS_REFERENCES = True
 
 
 def get_api_key() -> str:

@@ -16,9 +16,12 @@ Dense and BM25 rankings are merged with Reciprocal Rank Fusion (RRF):
 score = sum over rankings of 1 / (RRF_K + rank). A chunk that both methods
 rank highly wins, and neither method's raw scores need to be comparable.
 
-Finally, if a regulation clause in the results has been replaced by a
-circular, the replacing circular item is added too, so the answer step
-always sees the newer rule next to the old one.
+Finally, two kinds of linked chunk are added to the results:
+- cross-references: a chunk that says "see section N" is added when a chunk
+  of section N is retrieved (e.g. the fee table, for refund questions);
+- newer rules: if a regulation clause in the results has been replaced by a
+  circular, the replacing circular item is added, so the answer step always
+  sees the newer rule next to the old one.
 """
 import re
 from dataclasses import dataclass, field
@@ -130,7 +133,29 @@ class Retriever:
             hits = pinned_hits + [h for h in hits if h.chunk.chunk_id not in {p.chunk.chunk_id for p in pinned_hits}]
 
         hits = hits[:top_k]
+        if config.FOLLOW_CROSS_REFERENCES:
+            hits = self._add_cross_references(hits)
         return self._add_newer_rules(hits)
+
+    def _add_cross_references(self, hits: list[Hit]) -> list[Hit]:
+        """Add chunks that point to a retrieved chunk's section ("see section 3").
+
+        Example: the refund table (section 3) gives a percentage; the fee
+        table row "Tuition fee | Rs 1,25,000 | In part, see section 3" holds
+        the amount it applies to. When section 3 is retrieved, the fee table
+        comes with it, so the model can turn "50%" into a rupee amount.
+        """
+        present = {h.chunk.chunk_id for h in hits}
+        extra = []
+        for hit in hits:
+            number = hit.chunk.section_number
+            if not number:
+                continue
+            for c in self.chunks:
+                if c.doc == hit.chunk.doc and number in c.refers_to and c.chunk_id not in present:
+                    extra.append(Hit(c, 0.0, {}, "cross-reference"))
+                    present.add(c.chunk_id)
+        return hits + extra
 
     def _add_newer_rules(self, hits: list[Hit]) -> list[Hit]:
         """If an old regulation clause is in the results, add the circular item that replaced it."""

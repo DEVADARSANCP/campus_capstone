@@ -29,6 +29,8 @@ _CLAUSE = re.compile(r"^(\d{1,2}\.\d{1,2})\s+\S")
 _ITEM = re.compile(r"^(\d{1,2})\.\s+\S")
 # "(replaces clause 3.1)", "replaces clauses 7.2 and 7.3", "replaces the first sentence of clause 3.5"
 _REPLACES = re.compile(r"replaces (?:the [\w\s]+? of )?clauses? ([\d.]+(?:(?:,\s*|\s+and\s+)[\d.]+)*)")
+# "In part, see section 3": a pointer to another section of the same document
+_SEE_SECTION = re.compile(r"\bsee section (\d{1,2})\b", re.IGNORECASE)
 
 
 @dataclass
@@ -45,6 +47,12 @@ class Chunk:
     text: str                   # the chunk's own text
     replaces: list[str] = field(default_factory=list)       # circular items: clauses replaced
     superseded_by: list[str] = field(default_factory=list)  # regulation clauses: replacing circulars
+    refers_to: list[str] = field(default_factory=list)      # section numbers it points to ("see section 3")
+
+    @property
+    def section_number(self) -> str:
+        """"3" for section "3. Tuition fee refund ...", "" when there is no section."""
+        return self.section.split(".", 1)[0] if self.section else ""
 
     @property
     def header(self) -> str:
@@ -152,6 +160,10 @@ def _chunk_document(pages: list[Page]) -> list[Chunk]:
             current.text += "\n" + text          # e.g. a note right after a table
         else:
             chunks.append(new_chunk("text", paragraph, section))
+
+    # Cross-references inside the document, e.g. the fee table's "see section 3".
+    for chunk in chunks:
+        chunk.refers_to = sorted(set(_SEE_SECTION.findall(chunk.text)))
 
     # Stable, readable ids: "<doc>#4.3", "<doc>#item-2", "<doc>#table-1", ...
     counters: dict[str, int] = {}

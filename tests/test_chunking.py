@@ -114,6 +114,12 @@ def test_replaced_clauses_point_to_the_newer_circular(chunks):
         assert find(chunks, REGS, clause).superseded_by == []
 
 
+def test_fee_table_records_its_see_section_references(chunks):
+    fee_table = next(c for c in chunks if c.doc == FEES and "Amount per semester" in c.text)
+    assert fee_table.refers_to == ["3", "4", "5"]
+    assert find(chunks, FEES, "3.1").section_number == "3"
+
+
 def test_chunk_ids_are_unique(chunks):
     ids = [c.chunk_id for c in chunks]
     assert len(ids) == len(set(ids))

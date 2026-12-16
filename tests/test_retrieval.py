@@ -93,6 +93,20 @@ def test_old_clause_in_results_brings_in_the_newer_circular(retriever):
     assert "circular_EX-03-2026_examinations#item-5" in found
 
 
+def test_refund_rule_brings_in_the_fee_table_it_applies_to(retriever):
+    hits = retriever.search("withdrawal refund week 3 tuition", top_k=1, mode="bm25")
+    assert hits[0].chunk.chunk_id == "nfit_fee_and_refund_policy_2026-27#table-2"
+    linked = [h for h in hits if h.reason == "cross-reference"]
+    assert [h.chunk.chunk_id for h in linked] == ["nfit_fee_and_refund_policy_2026-27#table-1"]
+
+
+def test_cross_references_stay_inside_one_document(retriever):
+    # Regulation section 3 (attendance) must not pull in the fee table,
+    # which points to section 3 of the fee policy.
+    hits = retriever.search("What does clause 3.4 say?", top_k=1)
+    assert all(h.reason != "cross-reference" for h in hits)
+
+
 def test_modes_use_only_their_own_ranking(retriever):
     for hit in retriever.search("late fee per day", mode="bm25"):
         assert "dense" not in hit.ranks
