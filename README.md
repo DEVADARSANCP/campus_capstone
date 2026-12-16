@@ -91,6 +91,7 @@ python -m pytest                 # run the test suite
 python eval/evaluate.py                     # own test set (eval/test_set.json), with LLM judge
 python eval/evaluate.py --questions data/questions/sample_questions.json
 python eval/evaluate.py --mode bm25 --label bm25-only --no-judge   # an experiment
+python eval/evaluate.py --retrieval-only --mode dense             # search only, no answer calls
 ```
 
 The report covers:
@@ -119,11 +120,12 @@ tests/               automated tests (python -m pytest)
 ask.py               ask one question from the terminal
 run_questions.py     answer a questions file and write a results file
 eval/
-  test_set.json      23 own questions with expected answers and sources
+  test_set.json      25 own questions with expected answers and sources
   evaluate.py        runs the test set and writes a report
   metrics.py         scoring functions (score.py rules, retrieval, declines)
   judge.py           Gemini judge: grounded / faithful / matches reference
   reports/           saved JSON report of every evaluation run
+  experiments.md     every change tried, with before/after scores and the decision
 ```
 
 ## Scores
