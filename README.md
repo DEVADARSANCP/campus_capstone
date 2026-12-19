@@ -86,17 +86,78 @@ python data/score.py data/questions/sample_questions.json results.json
 
 ## How it works
 
-```
-                 ┌──────────── documents in (once, cached) ────────────┐
- 4 PDFs ──► documents.py ──► chunking.py ──► embeddings.py + BM25 index
-             text + tables    68 chunks       Gemini vectors (.cache/)
-             doc/page/date    clause / item / table, with links
-                 └─────────────────────────────────────────────────────┘
+### Architecture
 
- question ──► retrieval.py ─────────────────────────────► answer.py ──► {answer, sources, dont_know}
-              dense + BM25 → RRF fusion                   Gemini, structured output
-              + clause lookup ("clause 9.3")              sources mapped back to doc/page in code
-              + linked chunks (newer rule, cross-ref)
+Documents are indexed once (stage 1). Every question then goes through search (stage 2)
+and answer (stage 3) inside `ask()`. Stage 4 measures the whole pipeline. Dotted lines
+are calls to the Gemini API.
+
+```mermaid
+flowchart TB
+    subgraph INDEX["1. Documents in (built once, cached in .cache/)"]
+        direction LR
+        PDF[("4 PDFs<br/>data/documents")]
+        DOCS["documents.py<br/>clean text + whole tables<br/>doc, page, date"]
+        CHUNK["chunking.py<br/>68 clause / item / table chunks<br/>'replaces clause' + 'see section' links"]
+        EMB["embeddings.py<br/>Gemini vectors, cached"]
+        BM25["BM25 index<br/>clause numbers kept whole"]
+        PDF --> DOCS --> CHUNK
+        CHUNK --> EMB
+        CHUNK --> BM25
+    end
+
+    Q(["Student question<br/>ask.py / run_questions.py"])
+
+    subgraph PIPE["helpdesk/pipeline.py : ask(question)"]
+        direction LR
+        subgraph RET["2. Search : retrieval.py"]
+            direction TB
+            DENSE["Dense ranking<br/>cosine similarity"]
+            KW["BM25 ranking"]
+            RRF["Reciprocal Rank Fusion<br/>k = 60, top 6"]
+            LOOK["Clause lookup<br/>'clause 9.3' pinned first"]
+            LINK["+ linked chunks<br/>newer circular, cross-reference"]
+            DENSE --> RRF
+            KW --> RRF
+            LOOK --> LINK
+            RRF --> LINK
+        end
+        subgraph ANS["3. Answer : answer.py + prompts.py"]
+            direction TB
+            CTX["Numbered sources S1, S2, ...<br/>with dates + 'replaced by' notes"]
+            GEN["Gemini structured output<br/>working, dont_know, answer, source_ids"]
+            CITE["Citation check<br/>ids mapped to doc + page"]
+            CTX --> GEN --> CITE
+        end
+        LINK --> CTX
+    end
+
+    OUT[/"answer, sources, dont_know"/]
+
+    subgraph GEM["Google Gemini API (key from .env)"]
+        direction LR
+        GEMB["gemini-embedding-001"]
+        GCHAT["gemini-3.5-flash-lite"]
+    end
+
+    subgraph MEAS["4. Measuring : eval/"]
+        direction LR
+        EVAL["evaluate.py<br/>runs test_set.json"]
+        MET["metrics.py<br/>score.py rules, hit@k, MRR"]
+        JUDGE["judge.py<br/>grounded, faithful, matches reference"]
+        REP[("eval/reports/*.json")]
+        EVAL --> MET --> REP
+        EVAL --> JUDGE --> REP
+    end
+
+    Q --> RET
+    EMB --> DENSE
+    BM25 --> KW
+    CITE --> OUT
+    OUT --> EVAL
+    EMB -.- GEMB
+    GEN -.- GCHAT
+    JUDGE -.- GCHAT
 ```
 
 ### 1. Documents in: `helpdesk/documents.py`
