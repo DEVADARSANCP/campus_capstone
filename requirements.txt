@@ -8,8 +8,7 @@ python-dotenv==1.2.4
 # Structured output schemas for the answer object
 pydantic==2.14.4
 
-# PDF text extraction (page text, layout) and table extraction
-pymupdf==2.2
+# PDF text and table extraction (tables are found by position and kept whole)
 pdfplumber==0.11.11
 
 # Retrieval: keyword search (BM25) and vector maths for embeddings
